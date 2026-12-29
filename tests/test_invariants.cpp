@@ -96,7 +96,7 @@ class Grid {
            dggs_ (*DgIDGGSBase::makeRF(net_, geo_, DgGeoCoord(-33.3L, 12.3L, false),
                     47.0L, type.aperture, res + 3, type.topology, type.metric,
                     "IDGGS", proj, false, DgApSeq::defaultApSeq, type.isMixed43,
-                    type.isMixed43 ? 1 : 0)) { }
+                    type.isMixed43 ? 2 : 0)) { }
 
       const DgIDGGSBase& dggs (void) const { return dggs_; }
       const DgIDGGBase& dgg (int res) const { return dggs_.idggBase(res); }
@@ -262,6 +262,80 @@ void checkPoints (const Grid& grid, const std::string& name, CellID nCells)
    }
 }
 
+// The corners of cells are the points that rounding is most likely to misplace
+void checkCorners (const Grid& grid, const std::string& name, CellID nCells)
+{
+   const double width = std::sqrt(4 * PI / nCells);
+   size_t nBad = 0;
+   for (CellID id = 1; id <= nCells; id++) {
+      for (const Vec& corner : grid.vertices(id)) {
+         const auto point = grid.location(std::atan2(corner.y, corner.x) * 180.0 / PI,
+                  std::atan2(corner.z, std::hypot(corner.x, corner.y)) * 180.0 / PI);
+         double nearest = PI;
+         for (const Vec& v : grid.vertices(grid.id(*point)))
+            nearest = std::min(nearest, angle(corner, v));
+         if (nearest > 1e-6 * width) nBad++;
+      }
+   }
+   check(nBad == 0, name, str(nBad) + " corners are given cells that do not touch them");
+}
+
+// Stepping through the cells visits them in order, in both directions
+void checkIteration (const Grid& grid, const std::string& name, CellID nCells)
+{
+   const DgBoundedIDGG& bnd = grid.dgg().bndRF();
+   DgQ2DICoord add = bnd.firstAdd();
+   for (CellID id = 1; id <= nCells; id++) {
+      check(bnd.seqNumAddress(add) == id, name, "stepping forwards misses cell " + str(id));
+      if (id == nCells) break;
+      const DgQ2DICoord previous = add;
+      bnd.incrementAddress(add);
+      DgQ2DICoord back = add;
+      bnd.decrementAddress(back);
+      check(back == previous, name, "stepping back from cell " + str(id + 1) +
+            " does not give the previous one");
+   }
+}
+
+// The reported intercell distance is an approximation which uses the edge of
+// the icosahedron on the sphere, but it must be equally good for every grid
+void checkSpacing (const Grid& grid, const std::string& name, CellID nCells,
+                   dgg::topo::DgGridTopology topology)
+{
+   double sum = 0.0;
+   int n = 0;
+   for (CellID id = 1; id <= nCells; id++) {
+      const Vec center = grid.position(*grid.cell(id));
+      const std::vector<Vec> v = grid.vertices(id);
+      for (size_t i = 0; i < v.size(); i++) {
+         // the center of the neighbor across an edge is about twice as far
+         // away as the edge, except for diamonds, whose centers are an edge apart
+         const Vec& a = v[i];
+         const Vec& b = v[(i + 1) % v.size()];
+         const Vec middle = { a.x + b.x, a.y + b.y, a.z + b.z };
+         sum += (topology == dgg::topo::Diamond) ? angle(a, b) : 2.0 * angle(center, middle);
+         n++;
+      }
+   }
+   const double ratio = (double) (grid.dgg().gridStats().cellDistKM() /
+                                  grid.dggs().geoRF().earthRadiusKM()) / (sum / n);
+   check(ratio > 0.85 && ratio < 1.1, name, "the intercell distance is " + str(ratio) +
+         " times the actual one");
+}
+
+// Grids whose cells cannot be numbered are recognized
+void checkCellCount (const Grid& grid, const std::string& name, int res)
+{
+   const DgGridStats& stats = grid.dgg(res).gridStats();
+   const DgGridStats& before = grid.dgg(res - 1).gridStats();
+   const double ratio = (double) (before.cellAreaKM() / stats.cellAreaKM());
+   check(ratio > 2.9 && ratio < 7.1, name, "cells shrink by a factor of " + str(ratio));
+   check(stats.tooManyCells() || stats.nCells() > before.nCells(), name,
+         "the number of cells overflows");
+   check(grid.dgg(res).bndRF().validSize() == !stats.tooManyCells(), name,
+         "too many cells to number are not reported");
+}
+
 void checkHierarchy (const Grid& grid, const std::string& name, int res)
 {
    const CellID nParents = grid.dgg(res).bndRF().size();
@@ -352,10 +426,19 @@ int main (void)
                   "the grid statistics have the wrong number of cells");
             checkPoints(grid, name, nCells);
             checkConversions(grid, name);
+            checkCorners(grid, name, nCells);
+            checkIteration(grid, name, nCells);
+            checkSpacing(grid, name, nCells, type.topology);
             checkTiling(grid, name, nCells, type.topology);
             if (type.topology == Hexagon && res < 3) checkHierarchy(grid, name, res);
          }
       }
+   }
+
+   for (const GridType& type : types) {
+      const Grid grid(type, "ISEA", 34);
+      for (int res = 1; res <= 35; res++)
+         checkCellCount(grid, type.name + " res " + str(res), res);
    }
 
    std::cout << (failures ? str(failures) + " checks failed" : "all checks passed")
