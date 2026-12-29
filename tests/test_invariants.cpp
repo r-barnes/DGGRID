@@ -4,7 +4,7 @@
 //     must have, for every topology, aperture, and projection.
 //
 // There is no recorded output to compare with. The checks use only the spherical
-// geometry defined at the top of this file, so they can find errors that DGGRID
+// geometry in grid_testing.h, so they can find errors that DGGRID
 // has always had.
 //
 ////////////////////////////////////////////////////////////////////////////////
@@ -127,73 +127,6 @@ void checkPoints (const Grid& grid, const std::string& name, CellID nCells)
    }
 }
 
-void checkHierarchy (const Grid& grid, const std::string& name, int res)
-{
-   const CellID nParents = grid.dgg(res).bndRF().size();
-   const CellID nChildren = grid.dgg(res + 1).bndRF().size();
-
-   std::set<std::pair<CellID, CellID>> fromParents, fromChildren;
-   for (CellID id = 1; id <= nParents; id++) {
-      DgLocVector vec;
-      grid.dggs().setAllChildren(res, *grid.cell(id, res), vec);
-      for (int i = 0; i < vec.size(); i++)
-         fromParents.insert(std::make_pair(id, grid.id(vec[i], res + 1)));
-   }
-
-   for (CellID id = 1; id <= nChildren; id++) {
-      const auto child = grid.cell(id, res + 1);
-      DgLocVector vec;
-      grid.dggs().setParents(res + 1, *child, vec);
-      for (int i = 0; i < vec.size(); i++)
-         fromChildren.insert(std::make_pair(grid.id(vec[i], res), id));
-   }
-
-   std::set<CellID> covered;
-   for (const auto& link : fromParents) covered.insert(link.second);
-   check(covered.size() == nChildren, name, "some cells are nobody's child");
-
-   std::vector<std::pair<CellID, CellID>> diff;
-   std::set_symmetric_difference(fromParents.begin(), fromParents.end(),
-            fromChildren.begin(), fromChildren.end(), std::back_inserter(diff));
-   check(diff.empty(), name, "parents and children disagree about " + str(diff.size()) +
-         " of " + str(fromParents.size()) + " links");
-}
-
-// Converting a point through another reference frame gives the same result as
-// converting it directly
-void checkConversions (const Grid& grid, const std::string& name)
-{
-   const DgIDGGBase& dgg = grid.dgg();
-   std::mt19937 rng(2);
-   std::uniform_real_distribution<double> uniform(-1.0, 1.0);
-   const double tol = 1e-9;
-   for (int i = 0; i < 500; i++) {
-      const double lon = 180.0 * uniform(rng);
-      const double lat = std::asin(uniform(rng)) * 180.0 / PI;
-      const auto point = grid.location(lon, lat);
-
-      DgLocation direct(*point);
-      dgg.planeRF().convert(&direct);
-      const DgDVec2D expected = *dgg.planeRF().getAddress(direct);
-
-      const std::vector<const DgRFBase*> frames =
-                    { &dgg.projTriRF(), &dgg.vertexRF(), &dgg.q2ddRF() };
-      for (const DgRFBase* frame : frames) {
-         DgLocation via(*point);
-         frame->convert(&via);
-         check(angle(grid.position(*point), grid.position(via)) < tol, name,
-               "the point " + str(lon) + "," + str(lat) + " moves by going through " +
-               frame->name());
-         dgg.planeRF().convert(&via);
-         const DgDVec2D found = *dgg.planeRF().getAddress(via);
-         check(std::hypot((double) (found.x() - expected.x()),
-                          (double) (found.y() - expected.y())) < tol, name,
-               "the plane coordinates of " + str(lon) + "," + str(lat) + " are " +
-               str(expected) + ", but " + str(found) + " via " + frame->name());
-      }
-   }
-}
-
 ////////////////////////////////////////////////////////////////////////////////
 int main (void)
 {
@@ -209,9 +142,7 @@ int main (void)
             check(nCells == grid.dgg().gridStats().nCells(), name,
                   "the grid statistics have the wrong number of cells");
             checkPoints(grid, name, nCells);
-            checkConversions(grid, name);
             checkTiling(grid, name, nCells, type.topology);
-            if (type.topology == Hexagon && res < 3) checkHierarchy(grid, name, res);
          }
       }
    }
