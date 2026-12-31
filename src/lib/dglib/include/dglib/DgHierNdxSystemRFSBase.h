@@ -31,8 +31,6 @@
 #include <dglib/DgAddressType.h>
 #include <dglib/DgIDGGutil.h>
 
-using namespace dgg::addtype;
-
 class DgHierNdxSystemRFBase;
 class DgIDGGSBase;
 class DgIDGGBase;
@@ -44,7 +42,8 @@ class DgHierNdxSystemRFSBase :
    public:
 
       static DgHierNdxSystemRFSBase* makeSystem (const DgIDGGSBase& dggsIn,
-               DgHierNdxSysType sysType = Z3, DgHierNdxFormType form = Int64,
+               dgg::addtype::DgHierNdxSysType sysType = dgg::addtype::Z3,
+               dgg::addtype::DgHierNdxFormType form = dgg::addtype::Int64,
                const std::string& nameIn = "Z3");
 
       static const DgResAdd<DgHierNdx> undefCoord;

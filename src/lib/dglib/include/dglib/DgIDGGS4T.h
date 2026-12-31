@@ -40,7 +40,7 @@ class DgIDGGS4T : public DgIDGGS {
       static const DgIDGGS4T* makeRF (DgRFNetwork& networkIn, const DgGeoSphRF& backFrameIn,
                const DgGeoCoord& vert0, long double azDegs, int nResIn = 1,
                const std::string& nameIn = "ISEA4T", const std::string& projType = "ISEA",
-               DgHierNdxSysType hierNdxSysType = InvalidHierNdxSysType)
+               dgg::addtype::DgHierNdxSysType hierNdxSysType = dgg::addtype::InvalidHierNdxSysType)
          { return new DgIDGGS4T(networkIn, backFrameIn, vert0, azDegs, nResIn,
                                     nameIn, projType, hierNdxSysType); }
 
@@ -58,7 +58,7 @@ class DgIDGGS4T : public DgIDGGS {
       DgIDGGS4T (DgRFNetwork& networkIn, const DgGeoSphRF& backFrameIn,
                const DgGeoCoord& vert0, long double azDegs, int nResIn = 1,
                const std::string& nameIn = "ISEA4T", const std::string& projType = "ISEA",
-               DgHierNdxSysType hierNdxSysType = InvalidHierNdxSysType);
+               dgg::addtype::DgHierNdxSysType hierNdxSysType = dgg::addtype::InvalidHierNdxSysType);
 
       DgIDGGS4T (const DgIDGGS4T& rf);
 

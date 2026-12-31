@@ -86,8 +86,8 @@ template<class A, class B, class DB> class DgDiscTopoRFS
 
       unsigned int aperture (void) const { return aperture_; }
 
-      DgGridTopology    gridTopo    (void) const { return gridTopo_; }
-      DgGridMetric      gridMetric  (void) const { return gridMetric_; }
+      dgg::topo::DgGridTopology    gridTopo    (void) const { return gridTopo_; }
+      dgg::topo::DgGridMetric      gridMetric  (void) const { return gridMetric_; }
 
       bool isCongruent (void) const { return isCongruent_; }
       bool isAligned   (void) const { return isAligned_; }
@@ -385,8 +385,8 @@ template<class A, class B, class DB> class DgDiscTopoRFS
                                       DgLocVector& vec) const = 0;
 
       // state data
-      DgGridTopology gridTopo_;
-      DgGridMetric gridMetric_;
+      dgg::topo::DgGridTopology gridTopo_;
+      dgg::topo::DgGridMetric gridMetric_;
       int aperture_;
       bool isCongruent_;
       bool isAligned_;

@@ -94,7 +94,7 @@ class DgH3System : public DgHierNdxSystemRFS<DgH3IntRF, DgH3StringRF> {
       // Not needed at run time; here as documentation and for verification.
       static const int vertToH3BaseCell[12];
       static void validateCompatibility (const DgIDGGSBase& dggs,
-                                          DgHierNdxFormType form);
+                                          dgg::addtype::DgHierNdxFormType form);
       static DgH3System* makeSystem (const DgIDGGSBase& dggs, bool extModeInt,
                                      const std::string& name = "H3");
 

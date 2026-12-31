@@ -35,6 +35,9 @@
 #include <dglib/DgIDGGS4T.h>
 #include <dglib/DgSuperfund.h>
 
+using namespace dgg::addtype;
+using namespace dgg::topo;
+
 ////////////////////////////////////////////////////////////////////////////////
 const DgIDGGS*
 DgIDGGS::makeRF (DgRFNetwork& network, const DgGeoSphRF& backFrame,

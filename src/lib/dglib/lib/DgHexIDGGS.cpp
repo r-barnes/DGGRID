@@ -33,6 +33,9 @@
 #include <dglib/DgHexC2Grid2D.h>
 #include <dglib/DgHierNdxSystemRFSBase.h>
 
+using namespace dgg::addtype;
+using namespace dgg::topo;
+
 ////////////////////////////////////////////////////////////////////////////////
 const DgHexIDGGS*
 DgHexIDGGS::makeRF (DgRFNetwork& network, const DgGeoSphRF& backFrame,

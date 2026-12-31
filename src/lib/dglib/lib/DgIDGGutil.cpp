@@ -45,6 +45,8 @@
 #include <dglib/DgProjFuller.h>
 #include <dglib/DgString.h>
 
+using namespace dgg::topo;
+
 const DgQ2DICoord DgQ2DICoord::undefDgQ2DICoord(-1,
                                      DgIVec2D(LLONG_MAX, LLONG_MAX));
 const DgQ2DDCoord DgQ2DDCoord::undefDgQ2DDCoord(-1,

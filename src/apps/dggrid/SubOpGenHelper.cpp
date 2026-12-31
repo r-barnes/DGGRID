@@ -82,6 +82,9 @@
 #include "OpBasic.h"
 #include "SubOpGen.h"
 
+using namespace dgg::addtype;
+using namespace dgg::topo;
+
 namespace {
 
 class DgClipperError : public std::runtime_error {

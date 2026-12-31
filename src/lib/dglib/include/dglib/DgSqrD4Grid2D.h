@@ -30,10 +30,9 @@
 #include <dglib/DgIVec2D.h>
 
 #include <cmath>
+#include <cstdlib>
 
 class DgPolygon;
-
-using namespace dgg::topo;
 
 ////////////////////////////////////////////////////////////////////////////////
 class DgSqrD4Grid2D : public DgDiscRF2D {
@@ -49,14 +48,14 @@ class DgSqrD4Grid2D : public DgDiscRF2D {
            { DgDiscRF2D::operator=(grd); return *this; }
 
       virtual long long int dist (const DgIVec2D& add1, const DgIVec2D& add2) const
-           { return abs(add2.i() - add1.i()) + abs(add2.j() - add1.j()); }
+           { return std::abs(add2.i() - add1.i()) + std::abs(add2.j() - add1.j()); }
 
    protected:
 
       DgSqrD4Grid2D (DgRFNetwork& networkIn,
                      const DgRF<DgDVec2D, long double>& contCartFrameIn,
                      const std::string& nameIn = "Sqr2D")
-         : DgDiscRF2D (networkIn, contCartFrameIn, nameIn, Square, D4,
+         : DgDiscRF2D (networkIn, contCartFrameIn, nameIn, dgg::topo::Square, dgg::topo::D4,
                1.0L, 1.0L, M_SQRT2, 1.0L)
            { r_ = 1.0L / c(); }
 

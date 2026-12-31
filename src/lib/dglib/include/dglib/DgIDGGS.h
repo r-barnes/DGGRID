@@ -31,11 +31,7 @@
 #include <dglib/DgIDGGSBase.h>
 #include <dglib/DgIDGG.h>
 #include <dglib/DgAddressType.h>
-using namespace dgg::addtype;
-
 #include <cmath>
-
-using namespace dgg::topo;
 
 ////////////////////////////////////////////////////////////////////////////////
 class DgIDGGS : public DgIDGGSBase {
@@ -45,12 +41,12 @@ class DgIDGGS : public DgIDGGSBase {
       static const DgIDGGS* makeRF (DgRFNetwork& network,
                const DgGeoSphRF& backFrame, const DgGeoCoord& vert0,
                long double azDegs, unsigned int aperture = 4, int nRes = 1,
-               DgGridTopology gridTopo = Hexagon,
-               DgGridMetric gridMetric = D6,
+               dgg::topo::DgGridTopology gridTopo = dgg::topo::Hexagon,
+               dgg::topo::DgGridMetric gridMetric = dgg::topo::D6,
                const std::string& name = "IDGGS", const std::string& projType = "ISEA",
                bool isApSeq = false, const DgApSeq& apSeq = DgApSeq::defaultApSeq,
                bool isMixed43 = false, int numAp4 = 0, bool isSuperfund = false,
-               const DgHierNdxSysType hierNdxSysType = InvalidHierNdxSysType);
+               const dgg::addtype::DgHierNdxSysType hierNdxSysType = dgg::addtype::InvalidHierNdxSysType);
 
       // copy constructor and operator= not implemented
 
@@ -70,14 +66,14 @@ class DgIDGGS : public DgIDGGSBase {
                const DgGeoSphRF& backFrame,
                const DgGeoCoord& vert0,
                long double azDegs, unsigned int aperture = 4, int nRes = 1,
-               DgGridTopology gridTopo = Hexagon,
-               DgGridMetric gridMetric = D6,
+               dgg::topo::DgGridTopology gridTopo = dgg::topo::Hexagon,
+               dgg::topo::DgGridMetric gridMetric = dgg::topo::D6,
                const std::string& name = "IDGGS",
                const std::string& projType = "ISEA",
                bool isApSeq = false, const DgApSeq& apSeq = DgApSeq::defaultApSeq,
                bool isMixed43 = false, int numAp4 = 0,
                bool isSuperfund = false,
-               const DgHierNdxSysType hierNdxSysType = InvalidHierNdxSysType);
+               const dgg::addtype::DgHierNdxSysType hierNdxSysType = dgg::addtype::InvalidHierNdxSysType);
 
       // remind sub-classes of the pure virtual functions remaining from above
 

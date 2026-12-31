@@ -35,8 +35,6 @@
 #include <dglib/DgAddressType.h>
 #include <dglib/DgOutLocFile.h>
 
-using namespace dgg::addtype;
-
 #include "SubOpBasic.h"
 
 class DgRandom;
@@ -154,7 +152,7 @@ struct SubOpDGG : public SubOpBasic {
    DgApSeq apSeq;
    int   sfRes; // superfund digit resolution
    bool  isH3Preset;  // dggs_type H3: dggs_res_spec is the H3 resolution
-   DgHierNdxSysType hierNdxSysType;
+   dgg::addtype::DgHierNdxSysType hierNdxSysType;
    int z3invalidDigit;  // padding digit for all Z3 systems`k
 };
 

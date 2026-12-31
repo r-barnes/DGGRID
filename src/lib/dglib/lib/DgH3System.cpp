@@ -44,6 +44,9 @@
 #include <dglib/DgIDGGBase.h>
 #include <dglib/DgProjIcosaGnomonic.h>
 
+using namespace dgg::addtype;
+using namespace dgg::topo;
+
 namespace {
 
 // the largest H3 resolution

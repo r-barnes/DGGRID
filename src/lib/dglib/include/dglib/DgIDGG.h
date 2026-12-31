@@ -33,8 +33,6 @@
 
 class DgIDGGSBase;
 
-using namespace dgg::topo;
-
 ////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////
 //
@@ -56,8 +54,8 @@ class DgIDGG : public DgIDGGBase {
       DgIDGG (const DgIDGGSBase* dggs,
               unsigned int apertureIn, int resIn,
               const std::string& nameIn = "IDGG",
-              DgGridTopology gridTopoIn = Hexagon,
-              DgGridMetric gridMetricIn = D6,
+              dgg::topo::DgGridTopology gridTopoIn = dgg::topo::Hexagon,
+              dgg::topo::DgGridMetric gridMetricIn = dgg::topo::D6,
               unsigned int precisionIn = DEFAULT_PRECISION,
               bool isMixedApIn = false, int numAp4 = 0,
               bool isSuperfund = false, int sfRes = 17,

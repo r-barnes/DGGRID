@@ -30,6 +30,9 @@
 #include <dglib/DgApSeq.h>
 #include <dglib/DgPolygon.h>
 
+using namespace dgg::addtype;
+using namespace dgg::topo;
+
 ////////////////////////////////////////////////////////////////////////////////
 const DgIDGGSBase*
 DgIDGGSBase::makeRF (DgRFNetwork& network, const DgGeoSphRF& backFrame,
