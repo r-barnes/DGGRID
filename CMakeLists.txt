@@ -22,6 +22,58 @@ if(MSVC)
   add_compile_definitions(_USE_MATH_DEFINES)
 else()
   add_compile_options(-Wall -pedantic)
+  # GCC rejects many of these. Matches both Clang and AppleClang.
+  if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    add_compile_options(
+      -Wno-unknown-warning-option # Older versions of Clang lack some of these
+      -Waddress
+      -Wambiguous-reversed-operator
+      -Wbitwise-instead-of-logical
+      -Wdangling
+      -Wdeprecated-copy-with-user-provided-copy
+      -Wdeprecated-dynamic-exception-spec
+      -Wdeprecated-implementations
+      -Wdeprecated-redundant-constexpr-static-def
+      -Wdeprecated-this-capture
+      -Wenum-compare
+      -Wgcc-compat
+      -Wheader-hygiene
+      -Wimplicit-fallthrough
+      -Wimplicitly-unsigned-literal
+      -Wimport-preprocessor-directive-pedantic
+      -Wincompatible-function-pointer-types
+      -Winfinite-recursion
+      -Wmisleading-indentation
+      -Wmismatched-tags
+      -Wmissing-braces
+      -Wmove
+      -Wnull-conversion
+      -Wpacked-non-pod
+      -Wparentheses
+      -Wpessimizing-move
+      -Wself-assign
+      -Wsemicolon-before-method-body
+      -Wshift-sign-overflow
+      -Wstring-concatenation
+      -Wstring-conversion
+      -Wtautological-compare
+      -Wtautological-constant-in-range-compare
+      -Wthread-safety
+      -Wundefined-var-template
+      -Wuninitialized-const-reference
+      -Wuninitialized
+      -Wunreachable-code-break
+      -Wunreachable-code-fallthrough
+      -Wunused-but-set-variable
+      -Wunused-const-variable
+      -Wunused-exception-parameter
+      -Wunused-label
+      -Wunused-local-typedef
+      -Wunused-value
+      -Wunused-variable
+      -Wvexing-parse
+    )
+  endif()
 endif()
 
 

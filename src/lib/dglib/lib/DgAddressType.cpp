@@ -43,7 +43,8 @@ const std::string& to_string (DgAddressType t) {
       addTypeStrings[3], addTypeStrings[4], addTypeStrings[5],
       addTypeStrings[6], addTypeStrings[7], addTypeStrings[8]
    };
-   if (t >= 0 && t <= InvalidAddressType) return strs[t];
+   const int idx = static_cast<int>(t);
+   if (idx >= 0 && idx <= static_cast<int>(InvalidAddressType)) return strs[idx];
    return strs[InvalidAddressType];
 }
 
@@ -82,7 +83,8 @@ const std::string& to_string (DgHierNdxFormType t) {
       hierNdxFormTypeStrings[0], hierNdxFormTypeStrings[1],
       hierNdxFormTypeStrings[2]
    };
-   if (t >= 0 && t <= InvalidHierNdxFormType) return strs[t];
+   const int idx = static_cast<int>(t);
+   if (idx >= 0 && idx <= static_cast<int>(InvalidHierNdxFormType)) return strs[idx];
    return strs[InvalidHierNdxFormType];
 }
 

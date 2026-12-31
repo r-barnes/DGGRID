@@ -35,6 +35,8 @@
 #include <dglib/DgHierNdxSystemRF.h>
 #include <dglib/DgIVec3D.h>
 
+using namespace dgg::topo;
+
 class DgIDGGSBase;
 
 /** max ZORDER resolution */

@@ -86,6 +86,8 @@ class DgDiscRF2D : public DgDiscTopoRF<DgIVec2D, DgDVec2D, long double> {
       virtual void setAddVertices  (const DgIVec2D& add,
                                     DgPolygon& vec) const = 0;
 
+      DgDiscRF2D& operator= (const DgDiscRF2D&) = default;
+
    protected:
 
       DgDiscRF2D (DgRFNetwork& networkIn,

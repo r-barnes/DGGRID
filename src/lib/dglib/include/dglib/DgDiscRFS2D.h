@@ -32,8 +32,6 @@
 
 #include <cmath>
 
-using namespace dgg::topo;
-
 ////////////////////////////////////////////////////////////////////////////////
 class DgDiscRFS2D : public DgDiscTopoRFS<DgIVec2D, DgDVec2D, long double> {
 
@@ -42,8 +40,8 @@ class DgDiscRFS2D : public DgDiscTopoRFS<DgIVec2D, DgDVec2D, long double> {
       static const DgDiscRFS2D* makeRF (DgRFNetwork& network,
                    const DgRF<DgDVec2D, long double>& backFrame,
                    int nRes = 1, unsigned int aperture = 4,
-                   DgGridTopology gridTopo = Hexagon,
-                   DgGridMetric gridMetric = D6,
+                   dgg::topo::DgGridTopology gridTopo = dgg::topo::Hexagon,
+                   dgg::topo::DgGridMetric gridMetric = dgg::topo::D6,
                    bool isCongruent = true, bool isAligned = false,
                    const std::string& name = "DiscRFS2D",
                    bool isMixed43 = false, int numAp4 = 0, bool isSuperfund = false,
@@ -51,8 +49,8 @@ class DgDiscRFS2D : public DgDiscTopoRFS<DgIVec2D, DgDVec2D, long double> {
 
       DgDiscRFS2D (DgRFNetwork& network,
                    const DgRF<DgDVec2D, long double>& backFrame,
-                   int nRes = 1, DgGridTopology gridTopo = Hexagon,
-                   DgGridMetric gridMetric = D6, unsigned int aperture = 4,
+                   int nRes = 1, dgg::topo::DgGridTopology gridTopo = dgg::topo::Hexagon,
+                   dgg::topo::DgGridMetric gridMetric = dgg::topo::D6, unsigned int aperture = 4,
                    bool isCongruent = true, bool isAligned = false,
                    const std::string& name = "DiscRFS2D")
         : DgDiscTopoRFS<DgIVec2D, DgDVec2D, long double>

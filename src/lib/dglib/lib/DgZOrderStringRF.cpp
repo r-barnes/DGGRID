@@ -29,6 +29,8 @@
 #include <dglib/DgIVec3D.h>
 #include <dglib/DgRadixString.h>
 
+using namespace dgg::topo;
+
 ////////////////////////////////////////////////////////////////////////////////
 DgZOrderStringRF::DgZOrderStringRF (const DgHierNdxSystemRFBase& sysIn, int resIn,
               const std::string& nameIn)

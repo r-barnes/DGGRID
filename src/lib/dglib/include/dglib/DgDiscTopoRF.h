@@ -32,8 +32,6 @@
 #include <dglib/DgGridTopo.h>
 #include <dglib/DgPolygon.h>
 
-using namespace dgg::topo;
-
 ////////////////////////////////////////////////////////////////////////////////
 template<class A, class B, class DB>
 class DgDiscTopoRF : public DgDiscRF<A, B, DB> {
@@ -62,8 +60,8 @@ class DgDiscTopoRF : public DgDiscRF<A, B, DB> {
       long double c    (void) const { return c_; }
       long double area (void) const { return area_; }
 
-      DgGridTopology gridTopo    (void) const { return gridTopo_; }
-      DgGridMetric   gridMetric  (void) const { return gridMetric_; }
+      dgg::topo::DgGridTopology gridTopo    (void) const { return gridTopo_; }
+      dgg::topo::DgGridMetric   gridMetric  (void) const { return gridMetric_; }
 
       // set methods
 
@@ -72,8 +70,8 @@ class DgDiscTopoRF : public DgDiscRF<A, B, DB> {
       void setC    (long double cIn) { c_ = cIn; }
       void setArea (long double areaIn) { area_ = areaIn; }
 
-      void setGridTopology (DgGridTopology t) { gridTopo_ = t; }
-      void setGridMetric   (DgGridMetric m)   { gridMetric_ = m; }
+      void setGridTopology (dgg::topo::DgGridTopology t) { gridTopo_ = t; }
+      void setGridMetric   (dgg::topo::DgGridMetric m)   { gridMetric_ = m; }
 
       // misc methods
       virtual void setPoint (const DgLocation& loc, DgLocation& point) const;
@@ -179,8 +177,8 @@ class DgDiscTopoRF : public DgDiscRF<A, B, DB> {
 
       DgDiscTopoRF (DgRFNetwork& networkIn, const DgRF<B, DB>& backFrameIn,
                 const std::string& nameIn = "DiscTopo",
-                DgGridTopology gridTopoIn = Hexagon,
-                DgGridMetric gridMetricIn = D6,
+                dgg::topo::DgGridTopology gridTopoIn = dgg::topo::Hexagon,
+                dgg::topo::DgGridMetric gridMetricIn = dgg::topo::D6,
                 long double eIn = 1.0L,
                 long double rIn = 1.0L, long double cIn = 1.0L, long double areaIn = 1.0L)
         : DgDiscRF<A, B, DB> (networkIn, backFrameIn, nameIn),
@@ -200,8 +198,8 @@ class DgDiscTopoRF : public DgDiscRF<A, B, DB> {
       long double c_;   // irrational constant
       long double area_; // cell area
 
-      DgGridTopology gridTopo_;
-      DgGridMetric gridMetric_;
+      dgg::topo::DgGridTopology gridTopo_;
+      dgg::topo::DgGridMetric gridMetric_;
 
 };
 

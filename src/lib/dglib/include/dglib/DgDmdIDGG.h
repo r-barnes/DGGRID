@@ -31,8 +31,6 @@
 
 class DgIDGGS4D;
 
-using namespace dgg::topo;
-
 ////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////
 //
@@ -44,7 +42,7 @@ class DgDmdIDGG : public DgIDGGBase {
 
       DgDmdIDGG (const DgIDGGS4D& dggs, unsigned int aperture = 4,
               int res = 0, const std::string& name = "DmdIDGG",
-              DgGridMetric gridMetric = D4,
+              dgg::topo::DgGridMetric gridMetric = dgg::topo::D4,
               unsigned int precision = DEFAULT_PRECISION);
 
       DgDmdIDGG (const DgDmdIDGG& grd);

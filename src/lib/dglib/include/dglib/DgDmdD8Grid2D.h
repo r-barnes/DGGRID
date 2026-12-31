@@ -27,7 +27,7 @@
 
 #include <dglib/DgDmdD4Grid2D.h>
 
-using namespace dgg::topo;
+#include <cstdlib>
 
 ////////////////////////////////////////////////////////////////////////////////
 class DgDmdD8Grid2D : public DgDmdD4Grid2D {
@@ -41,8 +41,8 @@ class DgDmdD8Grid2D : public DgDmdD4Grid2D {
 
       virtual long long int dist (const DgIVec2D& add1, const DgIVec2D& add2) const
       {
-	unsigned long long int diffi = abs(add2.i() - add1.i());
-	unsigned long long int diffj = abs(add2.j() - add1.j());
+	unsigned long long int diffi = std::abs(add2.i() - add1.i());
+	unsigned long long int diffj = std::abs(add2.j() - add1.j());
         return (diffi >= diffj) ? diffi : diffj;
       }
 
@@ -52,10 +52,10 @@ class DgDmdD8Grid2D : public DgDmdD4Grid2D {
                      const DgRF<DgDVec2D, long double>& contCartFrameIn,
                      const std::string& nameIn = "Dmd2D")
          : DgDmdD4Grid2D (networkIn, contCartFrameIn, nameIn)
-              { setGridMetric(D8); }
+              { setGridMetric(dgg::topo::D8); }
 
       DgDmdD8Grid2D (const DgDmdD8Grid2D& grd)
-         : DgDmdD4Grid2D (grd) { setGridMetric(D8); }
+         : DgDmdD4Grid2D (grd) { setGridMetric(dgg::topo::D8); }
 
       virtual void setAddNeighbors (const DgIVec2D& add, DgLocVector& vec)
                                                                         const;

@@ -32,6 +32,9 @@
 #include <dglib/DgQuadtreeSystem.h>
 #include <dglib/DgH3System.h>
 
+using namespace dgg::addtype;
+using namespace dgg::topo;
+
 ////////////////////////////////////////////////////////////////////////////////
 DgHierNdxSystemRFSBase*
 DgHierNdxSystemRFSBase::makeSystem (const DgIDGGSBase& dggsIn,

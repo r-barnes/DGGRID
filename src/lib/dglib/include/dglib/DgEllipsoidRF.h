@@ -166,6 +166,8 @@ class DgEllipsoidRF : public DgGeoDatumRF<DgGeoCoord, long double> {
 
    public:
 
+      DgEllipsoidRF (const DgEllipsoidRF&) = default;
+
       DgEllipsoidRF& operator= (const DgEllipsoidRF& ell)
                {
                   if (&ell != this)

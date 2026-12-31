@@ -32,9 +32,7 @@
 #include "SubOpBasicMulti.h"
 #include "SubOpIn.h"
 
-using dgg::addtype::DgAddressType;
-using dgg::addtype::DgHierNdxSysType;
-using dgg::addtype::DgHierNdxFormType;
+using namespace dgg::addtype;
 
 ////////////////////////////////////////////////////////////////////////////////
 SubOpIn::SubOpIn (OpBasic& op, bool _activate)

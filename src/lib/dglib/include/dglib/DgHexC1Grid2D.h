@@ -29,14 +29,13 @@
 #define DGHEXC1GRID2D_H
 
 #include <cmath>
+#include <cstdlib>
 
 #include <dglib/DgDiscRF2D.h>
 #include <dglib/DgDVec2D.h>
 #include <dglib/DgIVec2D.h>
 
 class DgPolygon;
-
-using namespace dgg::topo;
 
 ////////////////////////////////////////////////////////////////////////////////
 class DgHexC1Grid2D : public DgDiscRF2D {
@@ -56,12 +55,12 @@ class DgHexC1Grid2D : public DgDiscRF2D {
              if ((diff.i() >= 0 && diff.j() <= 0) ||
                  (diff.i() <= 0 && diff.j() >= 0))   /* different signs */
              {
-                return abs(diff.i()) + abs(diff.j());
+                return std::abs(diff.i()) + std::abs(diff.j());
              }
              else /* same signs */
              {
-                diff.setI(abs(diff.i()));
-                diff.setJ(abs(diff.j()));
+                diff.setI(std::abs(diff.i()));
+                diff.setJ(std::abs(diff.j()));
                 return (diff.i() > diff.j()) ? diff.i() : diff.j();
              }}
 
@@ -77,7 +76,7 @@ class DgHexC1Grid2D : public DgDiscRF2D {
       DgHexC1Grid2D (DgRFNetwork& networkIn,
                      const DgRF<DgDVec2D, long double>& ccFrameIn,
                      const std::string& nameIn = "HexC12D")
-         : DgDiscRF2D (networkIn, ccFrameIn, nameIn, Hexagon, D6,
+         : DgDiscRF2D (networkIn, ccFrameIn, nameIn, dgg::topo::Hexagon, dgg::topo::D6,
                M_1_SQRT3, M_1_SQRT3, M_SQRT3_2, 1.0L)
            { area_ = c(); }
 

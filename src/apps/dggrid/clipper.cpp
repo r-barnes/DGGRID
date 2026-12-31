@@ -265,6 +265,8 @@ class Int128
 
     Int128(const long64& _hi, const ulong64& _lo): lo(_lo), hi(_hi){}
     
+    Int128& operator = (const Int128 &val) = default;
+
     Int128& operator = (const long64 &val)
     {
       lo = (ulong64)val;
@@ -1780,7 +1782,6 @@ bool Clipper::IsContributing(const TEdge& edge) const
         default: 
           return (edge.WindCnt2 < 0);
       }
-      break;
     case ctUnion:
       switch(pft2)
       {
@@ -1792,7 +1793,6 @@ bool Clipper::IsContributing(const TEdge& edge) const
         default: 
           return (edge.WindCnt2 >= 0);
       }
-      break;
     case ctDifference:
       if (edge.PolyTyp == ptSubject)
         switch(pft2)
@@ -1816,7 +1816,6 @@ bool Clipper::IsContributing(const TEdge& edge) const
           default: 
             return (edge.WindCnt2 < 0);
         }
-      break;
     case ctXor:
       if (edge.WindDelta == 0) //XOr always contributing unless open
         switch(pft2)
@@ -1831,7 +1830,6 @@ bool Clipper::IsContributing(const TEdge& edge) const
         }
       else 
         return true;
-      break;
     default:
       return true;
   }

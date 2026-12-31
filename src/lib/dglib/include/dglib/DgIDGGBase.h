@@ -41,8 +41,6 @@ class DgDataList;
 //class DgZOrderStringRF;
 //class DgHierNdxSystemRFSBase;
 
-using namespace dgg::topo;
-
 ////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////
 //
@@ -56,7 +54,8 @@ class DgIDGGBase : public DgDiscTopoRF<DgQ2DICoord, DgGeoCoord, long double> {
 
       static const DgIDGGBase* makeRF (const DgIDGGSBase* dggs, const DgGeoSphRF& geoRFIn,
                   unsigned int apertureIn, int resIn, const std::string& nameIn = "IDGG",
-                  DgGridTopology gridTopo = Hexagon, DgGridMetric gridMetric = D6,
+                  dgg::topo::DgGridTopology gridTopo = dgg::topo::Hexagon,
+                  dgg::topo::DgGridMetric gridMetric = dgg::topo::D6,
                   unsigned int precisionIn = DEFAULT_PRECISION)
          { return new DgIDGGBase (dggs, geoRFIn, apertureIn, resIn, nameIn,
                   gridTopo, gridMetric, precisionIn); }
@@ -69,8 +68,8 @@ class DgIDGGBase : public DgDiscTopoRF<DgQ2DICoord, DgGeoCoord, long double> {
       const DgGeoCoord&  vert0      (void) const;
       long double        azDegs     (void) const;
       const std::string& projType   (void) const;
-      DgGridTopology     gridTopo   (void) const;
-      DgGridMetric       gridMetric (void) const;
+      dgg::topo::DgGridTopology     gridTopo   (void) const;
+      dgg::topo::DgGridMetric       gridMetric (void) const;
 
       unsigned int  aperture    (void) const { return aperture_; }
       int           res         (void) const { return res_; }
@@ -189,7 +188,8 @@ class DgIDGGBase : public DgDiscTopoRF<DgQ2DICoord, DgGeoCoord, long double> {
 
       DgIDGGBase (const DgIDGGSBase* dggs, const DgGeoSphRF& geoRFIn,
                   unsigned int apertureIn, int resIn, const std::string& nameIn = "IDGG",
-                  DgGridTopology gridTopo = Hexagon, DgGridMetric gridMetric = D6,
+                  dgg::topo::DgGridTopology gridTopo = dgg::topo::Hexagon,
+                  dgg::topo::DgGridMetric gridMetric = dgg::topo::D6,
                   unsigned int precisionIn = DEFAULT_PRECISION);
 
       DgIDGGBase (const DgIDGGBase& grd);

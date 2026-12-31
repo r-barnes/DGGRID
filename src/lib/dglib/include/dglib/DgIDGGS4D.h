@@ -40,8 +40,8 @@ class DgIDGGS4D : public DgIDGGS {
       static const DgIDGGS4D* makeRF (DgRFNetwork& networkIn, const DgGeoSphRF& backFrameIn,
                const DgGeoCoord& vert0, long double azDegs, int nResIn = 1,
                const std::string& nameIn = "ISEA4D", const std::string& projType = "ISEA",
-               DgGridMetric gridMetric = D4,
-               DgHierNdxSysType hierNdxSysType = InvalidHierNdxSysType)
+               dgg::topo::DgGridMetric gridMetric = dgg::topo::D4,
+               dgg::addtype::DgHierNdxSysType hierNdxSysType = dgg::addtype::InvalidHierNdxSysType)
          { return new DgIDGGS4D (networkIn, backFrameIn, vert0, azDegs, nResIn,
                nameIn, projType, gridMetric, hierNdxSysType); }
 
@@ -58,8 +58,8 @@ class DgIDGGS4D : public DgIDGGS {
       DgIDGGS4D (DgRFNetwork& networkIn, const DgGeoSphRF& backFrameIn,
                const DgGeoCoord& vert0, long double azDegs, int nResIn = 1,
                const std::string& nameIn = "ISEA4D", const std::string& projType = "ISEA",
-               DgGridMetric gridMetric = D4,
-               DgHierNdxSysType hierNdxSysType = InvalidHierNdxSysType);
+               dgg::topo::DgGridMetric gridMetric = dgg::topo::D4,
+               dgg::addtype::DgHierNdxSysType hierNdxSysType = dgg::addtype::InvalidHierNdxSysType);
 
       DgIDGGS4D (const DgIDGGS4D& rf);
 

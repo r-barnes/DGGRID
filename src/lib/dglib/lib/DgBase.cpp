@@ -79,7 +79,6 @@ void report (const std::string& message, DgBase::DgReportLevel level)
 #else
          exit(1);
 #endif
-         break;
 
       case DgBase::Silent:
 

@@ -87,6 +87,8 @@ class DgQ2DICoord  {
       bool operator!= (const DgQ2DICoord& qc) const
           { return !(*this == qc); }
 
+      DgQ2DICoord (const DgQ2DICoord&) = default;
+
       DgQ2DICoord& operator= (const DgQ2DICoord& add)
           {
              if (add != *this)
@@ -140,6 +142,8 @@ class DgQ2DDCoord  {
 
       bool operator!= (const DgQ2DDCoord& qc) const
           { return !(*this == qc); }
+
+      DgQ2DDCoord (const DgQ2DDCoord&) = default;
 
       DgQ2DDCoord& operator= (const DgQ2DDCoord& add)
           {

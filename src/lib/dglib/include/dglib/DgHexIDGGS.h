@@ -34,8 +34,6 @@
 #include <dglib/DgHexIDGG.h>
 #include <dglib/DgIDGGS.h>
 #include <dglib/DgAddressType.h>
-using namespace dgg::addtype;
-
 ////////////////////////////////////////////////////////////////////////////////
 class DgHexIDGGS : public DgIDGGS {
 
@@ -46,7 +44,7 @@ class DgHexIDGGS : public DgIDGGS {
                int nRes = 1, const std::string& name = "IDGGS", const std::string& projType = "ISEA",
                bool isApSeq = false, const DgApSeq& apSeq = DgApSeq::defaultApSeq,
                bool isMixed43 = false, int numAp4 = 0, bool isSuperfund = false,
-               const DgHierNdxSysType hierNdxSysType = InvalidHierNdxSysType);
+               const dgg::addtype::DgHierNdxSysType hierNdxSysType = dgg::addtype::InvalidHierNdxSysType);
 
       // copy constructor and operator= not implemented
 
@@ -62,7 +60,7 @@ class DgHexIDGGS : public DgIDGGS {
                const std::string& name = "IDGGS", const std::string& projType = "ISEA",
                bool isApSeq = false, const DgApSeq& apSeq = DgApSeq::defaultApSeq,
                bool isMixed43 = false, int numAp4 = 0, bool isSuperfund = false,
-               DgHierNdxSysType hierNdxSysType = InvalidHierNdxSysType);
+               dgg::addtype::DgHierNdxSysType hierNdxSysType = dgg::addtype::InvalidHierNdxSysType);
 
       // pure virtual functions remaining from above
 

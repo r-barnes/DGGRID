@@ -78,6 +78,7 @@
 #include "SubOpOut.h"
 
 using namespace dgg::addtype;
+using namespace dgg::topo;
 
 namespace {
 const char* newline = "\n";

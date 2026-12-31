@@ -33,6 +33,8 @@
 
 #include <cmath>
 
+using namespace dgg::topo;
+
 ////////////////////////////////////////////////////////////////////////////////
 DgHexC2Grid2D::DgHexC2Grid2D (DgRFNetwork& networkIn,
              const DgRF<DgDVec2D, long double>& ccFrameIn, const std::string& nameIn)
